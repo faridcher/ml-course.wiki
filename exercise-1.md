@@ -70,12 +70,16 @@ with multiple variables.
 
 The exercises in this course use R, a high-level programming language
 well-suited for numerical computations. If you do not have R installed,
-please refer to the installation instructions in the “Environment Setup
-Instructions” of the course website. At the R command line, typing help
-followed by a function name displays documentation for a built-in
-function. For example, `help('plot')` or simply `?plot` will bring up
-help information for plotting. Further documentation for R functions can
-be found at the R documentation pages.
+please download a Windows installer from
+[r-project](https://cran.r-project.org/bin/windows/base/) website.
+[R-Studio](https://rstudio.com/products/rstudio/download/) is a free and
+open-source R integrated development environment (IDE) making R script
+development a bit easier when compared to R basic GUI. You may start
+from the `.Rproj` (a R-Studio project file) in each exercise directory.
+At the R command line, typing help followed by a function name displays
+documentation for a built-in function. For example, `help('plot')` or
+simply `?plot` will bring up help information for plotting. Further
+documentation for R functions can be found at the R documentation pages.
 
 ## 1 Simple R function
 
@@ -101,7 +105,7 @@ output similar to the following:
 
 Now `ex1.R` will pause until you press any key, and then will run the
 code for the next part of the assignment. If you wish to quit, typing
-ctrl-c will stop the program in the middle of its run.
+<kbd>ctrl-c</kbd> will stop the program in the middle of its run.
 
 ### 1.1 Submitting Solutions
 
@@ -160,9 +164,9 @@ plot(x, y, col = "red", pch = 4,cex = 1.1,lwd = 2,
 Now, when you continue to run `ex1.R`, our end result should look like
 Figure 1, with the same red “x” markers and axis labels. To learn more
 about the plot command, you can type `?plot` at the R command prompt or
-to search online for plotting documentation. (To change the markers to
-red “x”, we used the option `pch=4` together with the plot command,
-i.e., `plot(..,[your options here],.., pch="4")` )
+to search for plotting documentation. (To change the markers to red “x”,
+we used the option `pch=4` together with the plot command, i.e.,
+`plot(..,[your options here],.., pch="4")` )
 
 <div class="figure" style="text-align: center">
 
@@ -192,16 +196,19 @@ The objective of linear regression is to minimize the cost function
 ](https://latex.codecogs.com/png.latex?%20J%28%5Ctheta%29%3D%20%5Cfrac%7B1%7D%7B2m%7D%20%5Csum_%7Bi%3D1%7D%5Em%20%28h_%5Ctheta%20%28x%5E%7B%28i%29%7D%29-y%5E%7B%28i%29%7D%29%5E2%20
 " J(\\theta)= \\frac{1}{2m} \\sum_{i=1}^m (h_\\theta (x^{(i)})-y^{(i)})^2 ")  
 
-where the hypothesis hθ(x) is given by the linear model
+where the hypothesis
+![h\_\\theta(x)](https://latex.codecogs.com/png.latex?h_%5Ctheta%28x%29
+"h_\\theta(x)") is given by the linear model
 
   
 ![ h\_\\theta(x)=\\theta^Tx=\\theta\_0+\\theta\_1x\_1
 ](https://latex.codecogs.com/png.latex?%20h_%5Ctheta%28x%29%3D%5Ctheta%5ETx%3D%5Ctheta_0%2B%5Ctheta_1x_1%20
 " h_\\theta(x)=\\theta^Tx=\\theta_0+\\theta_1x_1 ")  
 
-Recall that the parameters of your model are the θj values. These are
-the values you will adjust to minimize cost
-![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
+Recall that the parameters of your model are the
+![\\theta\_j](https://latex.codecogs.com/png.latex?%5Ctheta_j
+"\\theta_j") values. These are the values you will adjust to minimize
+cost ![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
 "J(\\theta)"). One way to do this is to use the batch gradient descent
 algorithm. In batch gradient descent, each iteration performs the
 update:
@@ -243,7 +250,7 @@ In `ex1.R`, we have already set up the data for linear regression. In
 the following lines, we add another dimension to our data to accommodate
 the ![\\theta\_0](https://latex.codecogs.com/png.latex?%5Ctheta_0
 "\\theta_0") intercept term. We also initialize the initial parameters
-to 0 and the learning rate alpha to 0.01.
+to 0 and the learning rate alpha to 0.02.
 
 ``` r
 X <- cbind(rep(1,m),X) # Add a column of ones to x
@@ -270,7 +277,7 @@ implementation. Your next task is to complete the code in the file
 "J(\\theta)"). As you are doing this, remember that the variables X and
 y are not scalar values, but matrices whose rows represent the examples
 from the training set. Once you have completed the function, the next
-step in `ex1.R` will run computeCost once using
+step in `ex1.R` will run `computeCost` once using
 ![\\theta](https://latex.codecogs.com/png.latex?%5Ctheta "\\theta")
 initialized to zeros, and you will see the cost printed to the screen.
 You should expect to see a cost of 32.07.
@@ -286,23 +293,25 @@ you only need to supply the updates to
 within each iteration. As you program, make sure you understand what you
 are trying to optimize and what is being updated. Keep in mind that the
 cost ![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
-"J(\\theta)") is parameterized by the vector θ, not X and y. That is, we
-minimize the value of
+"J(\\theta)") is parameterized by the vector
+![\\theta](https://latex.codecogs.com/png.latex?%5Ctheta "\\theta"), not
+X and y. That is, we minimize the value of
 ![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
-"J(\\theta)") by changing the values of the vector θ, not by changing X
-or y. Refer to the equations in this handout and to the video lectures
-if you are uncertain. A good way to verify that gradient descent is
-working correctly is to look at the value of
+"J(\\theta)") by changing the values of the vector
+![\\theta](https://latex.codecogs.com/png.latex?%5Ctheta "\\theta"), not
+by changing X or y. Refer to the equations in this handout and to the
+video lectures if you are uncertain. A good way to verify that gradient
+descent is working correctly is to look at the value of
 ![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
 "J(\\theta)") and check that it is decreasing with each step. The
-starter code for `gradientDescent.R` calls computeCost on every
+starter code for `gradientDescent.R` calls `computeCost` on every
 iteration and prints the cost. Assuming you have implemented gradient
-descent and computeCost correctly, your value of
+descent and `computeCost` correctly, your value of
 ![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
 "J(\\theta)") should never increase, and should converge to a steady
 value by the end of the algorithm. After you are finished, `ex1.R` will
 use your final parameters to plot the linear fit. The result should look
-something like Figure 2: Your final values for
+something like Figure 2. Your final values for
 ![\\theta](https://latex.codecogs.com/png.latex?%5Ctheta "\\theta") will
 also be used to make predictions on profits in areas of 35,000 and
 70,000 people. Note the way that the following lines in `ex1.R` uses
@@ -321,14 +330,18 @@ predict2 <- c(1, 7) %*% theta
 
 Here are some things to keep in mind as you implement gradient descent:
 
-  - R vector indices start from one, not zero. If you’re storing θ0 and
-    θ1 in a vector called `theta`, the values will be `theta[1]` and
-    `theta[2]`.
+  - R vector indices start from one, not zero. If you’re storing
+    ![\\theta\_0](https://latex.codecogs.com/png.latex?%5Ctheta_0
+    "\\theta_0") and
+    ![\\theta\_1](https://latex.codecogs.com/png.latex?%5Ctheta_1
+    "\\theta_1") in a vector called `theta`, the values will be
+    `theta[1]` and `theta[2]`.
 
   - If you are seeing many errors at runtime, inspect your matrix
     operations to make sure that you’re adding and multiplying matrices
-    of compatible dimensions. Printing the dimensions of variables with
-    the size command will help you debug.
+    of compatible dimensions. Printing the dimensions of matrices with
+    the `dim()` command and the length of vectors with `length()`
+    command will help you debug.
 
 <div class="figure" style="text-align: center">
 
@@ -381,18 +394,18 @@ After these lines are executed, you will have a 2-D array of
 "J(\\theta)") values. The script `ex1.R` will then use these values to
 produce surface and contour plots of
 ![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
-"J(\\theta)") using the surf and contour commands. The plots should look
-something like Figure 3:
+"J(\\theta)") using the `persp` and `contour` commands. The plots should
+look something like Figure 3:
 
 <div class="figure" style="text-align: center">
 
-<img src="instruction_files/figure-gfm/unnamed-chunk-10-1.png" alt="Figure 3: Cost function $J(\theta)$."  />
+<img src="instruction_files/figure-gfm/unnamed-chunk-10-1.png" alt="Figure 3: Cost function $J(\theta)$"  />
 
 <p class="caption">
 
 Figure 3: Cost function
 ![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
-"J(\\theta)").
+"J(\\theta)")
 
 </p>
 
@@ -400,12 +413,20 @@ Figure 3: Cost function
 
 The purpose of these graphs is to show you that how
 ![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
-"J(\\theta)") varies with changes in θ0 and θ1. The cost function
+"J(\\theta)") varies with changes in
+![\\theta\_0](https://latex.codecogs.com/png.latex?%5Ctheta_0
+"\\theta_0") and
+![\\theta\_1](https://latex.codecogs.com/png.latex?%5Ctheta_1
+"\\theta_1"). The cost function
 ![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
 "J(\\theta)") is bowl-shaped and has a global mininum. (This is easier
 to see in the contour plot than in the 3D surface plot). This minimum is
-the optimal point for θ0 and θ1, and each step of gradient descent moves
-closer to this point.
+the optimal point for
+![\\theta\_0](https://latex.codecogs.com/png.latex?%5Ctheta_0
+"\\theta_0") and
+![\\theta\_1](https://latex.codecogs.com/png.latex?%5Ctheta_1
+"\\theta_1"), and each step of gradient descent moves closer to this
+point.
 
 -----
 
@@ -489,7 +510,8 @@ function and gradient descent for linear regression with multiple
 variables. If your code in the previous part (single variable) already
 supports multiple variables, you can use it here too. Make sure your
 code supports any number of features and is well-vectorized. You can use
-`nrow(X)` to find out how many features are present in the dataset.
+`nrow(X)` to find out how many rows (objects) are present in the
+dataset.
 
 *You should now submit your solutions.*
 
@@ -546,8 +568,8 @@ The function should also return the history of
 "J(\\theta)") values in a vector J. After the last iteration, the
 `ex1_multi.R` script plots the J values against the number of the
 iterations. If you picked a learning rate within a good range, your plot
-look similar Figure 4. If your graph looks very different, especially if
-your value of
+looks similar to Figure 4. If your graph looks very different,
+especially if your value of
 ![J(\\theta)](https://latex.codecogs.com/png.latex?J%28%5Ctheta%29
 "J(\\theta)") increases or even blows up, adjust your learning rate and
 try again. We recommend trying values of the learning rate
@@ -578,10 +600,8 @@ rate
 too large for computer calculations. In these situations, R will tend to
 return `NaNs` or `Inf`. NaN stands for ‘not a number’ and is often
 caused by undefined operations that involve
-![−\\infty](https://latex.codecogs.com/png.latex?%E2%88%92%5Cinfty
-"−\\infty") and
-![+\\infty](https://latex.codecogs.com/png.latex?%2B%5Cinfty
-"+\\infty").
+![\\pm\\infty](https://latex.codecogs.com/png.latex?%5Cpm%5Cinfty
+"\\pm\\infty").
 
 -----
 
@@ -589,9 +609,11 @@ caused by undefined operations that involve
 convergence, it’s helpful to plot J for several learning rates on the
 same figure. In R, this can be done by first setting up the first
 `plot(..., type='l')` and then calling `lines(...)` multiple times.
-Concretely, if you’ve tried three different values of alpha (you should
-probably try more values than this) and stored the costs in J1, J2 and
-J3, you can use the following commands to plot them on the same figure:
+Concretely, if you’ve tried three different values of
+![\\alpha](https://latex.codecogs.com/png.latex?%5Calpha "\\alpha") (you
+should probably try more values than this) and stored the costs in J1,
+J2 and J3, you can use the following commands to plot them on the same
+figure:
 
 ``` r
 plot(1:50, J1[1:50], col=1, type='l')
@@ -609,10 +631,12 @@ descent takes a very long time to converge to the optimal value.
 Conversely, with a large learning rate, gradient descent might not
 converge or might even diverge\! Using the best learning rate that you
 found, run the `ex1_multi.R` script to run gradient descent until
-convergence to find the final values of θ. Next, use this value of
+convergence to find the final values of
+![\\theta](https://latex.codecogs.com/png.latex?%5Ctheta "\\theta").
+Next, use this value of
 ![\\theta](https://latex.codecogs.com/png.latex?%5Ctheta "\\theta") to
 predict the price of a house with 1650 square feet and 3 bedrooms. You
-will use value later to check your implementation of the normal
+will use this value later to check your implementation of the normal
 equations. Don’t forget to normalize your features when you make this
 prediction\!
 
@@ -633,7 +657,7 @@ Using this formula does not require any feature scaling, and you will
 get an exact solution in one calculation: there is no “loop until
 convergence” like in gradient descent. Complete the code in
 `normalEqn.R` to use the formula above to calculate
-![\\theta](https://latex.codecogs.com/png.latex?%5Ctheta "\\theta")
+![\\theta](https://latex.codecogs.com/png.latex?%5Ctheta "\\theta").
 Remember that while you don’t need to scale your features, we still need
 to add a column of 1’s to the X matrix to have an intercept term
 (![\\theta\_0](https://latex.codecogs.com/png.latex?%5Ctheta_0
@@ -652,8 +676,8 @@ gradient descent (in Section 3.2.1).
 ## Submission and Grading
 
 After completing various parts of the assignment, be sure to use the
-submit function system to submit your solutions to our servers. The
-following is a breakdown of how each part of this exercise is scored.
+submit function to submit your solutions to our servers. The following
+is a breakdown of how each part of this exercise is scored.
 
 | Part                              |   Submitted File    |   Points   |
 | :-------------------------------- | :-----------------: | :--------: |
