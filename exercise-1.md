@@ -506,16 +506,17 @@ also be written in the following vectorized form:
 where
 
   
-![ X=\\begin{pmatrix} &#10;- & (x^{(1)})^T & - \\\\&#10;- & (x^{(2)})^T
-& - \\\\&#10; & \\vdots & \\\\&#10;- & (x^{(m)})^T & -
-&#10;\\end{pmatrix}&#10;\\qquad&#10;\\vec{y}=\\begin{pmatrix}&#10;y^{(1)}
+![ X=\\begin{pmatrix} &#10;\\ldots & (x^{(1)})^T & \\ldots
+\\\\&#10;\\ldots & (x^{(2)})^T & \\ldots \\\\&#10; & \\vdots &
+\\\\&#10;\\ldots & (x^{(m)})^T &
+\\ldots&#10;\\end{pmatrix}&#10;\\qquad&#10;\\vec{y}=\\begin{pmatrix}&#10;y^{(1)}
 \\\\&#10;y^{(2)} \\\\&#10;\\vdots
-\\\\&#10;y^{(m)}&#10;\\end{pmatrix}&#10;](https://latex.codecogs.com/png.latex?%20X%3D%5Cbegin%7Bpmatrix%7D%20%0A-%20%26%20%28x%5E%7B%281%29%7D%29%5ET%20%26%20-%20%5C%5C%0A-%20%26%20%28x%5E%7B%282%29%7D%29%5ET%20%26%20-%20%5C%5C%0A%20%26%20%5Cvdots%20%26%20%5C%5C%0A-%20%26%20%28x%5E%7B%28m%29%7D%29%5ET%20%26%20-%20%0A%5Cend%7Bpmatrix%7D%0A%5Cqquad%0A%5Cvec%7By%7D%3D%5Cbegin%7Bpmatrix%7D%0Ay%5E%7B%281%29%7D%20%5C%5C%0Ay%5E%7B%282%29%7D%20%5C%5C%0A%5Cvdots%20%5C%5C%0Ay%5E%7B%28m%29%7D%0A%5Cend%7Bpmatrix%7D%0A
+\\\\&#10;y^{(m)}&#10;\\end{pmatrix}&#10;](https://latex.codecogs.com/png.latex?%20X%3D%5Cbegin%7Bpmatrix%7D%20%0A%5Cldots%20%26%20%28x%5E%7B%281%29%7D%29%5ET%20%26%20%5Cldots%20%5C%5C%0A%5Cldots%20%26%20%28x%5E%7B%282%29%7D%29%5ET%20%26%20%5Cldots%20%5C%5C%0A%20%26%20%5Cvdots%20%26%20%5C%5C%0A%5Cldots%20%26%20%28x%5E%7B%28m%29%7D%29%5ET%20%26%20%5Cldots%0A%5Cend%7Bpmatrix%7D%0A%5Cqquad%0A%5Cvec%7By%7D%3D%5Cbegin%7Bpmatrix%7D%0Ay%5E%7B%281%29%7D%20%5C%5C%0Ay%5E%7B%282%29%7D%20%5C%5C%0A%5Cvdots%20%5C%5C%0Ay%5E%7B%28m%29%7D%0A%5Cend%7Bpmatrix%7D%0A
 " X=\\begin{pmatrix} 
-- & (x^{(1)})^T & - \\\\
-- & (x^{(2)})^T & - \\\\
+\\ldots & (x^{(1)})^T & \\ldots \\\\
+\\ldots & (x^{(2)})^T & \\ldots \\\\
  & \\vdots & \\\\
-- & (x^{(m)})^T & - 
+\\ldots & (x^{(m)})^T & \\ldots
 \\end{pmatrix}
 \\qquad
 \\vec{y}=\\begin{pmatrix}
