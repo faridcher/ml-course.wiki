@@ -22,6 +22,12 @@ Sep 2, 2020
   - [Submission and Grading](#submission-and-grading)
       - [Optional Exercises](#optional-exercises-1)
 
+This programming exercise instruction was originally developed and
+written by Prof. Andrew Ng as part of his machine learning
+[course](https://www.coursera.org/learn/machine-learning) on Coursera
+platform. I have adapted the instruction for R language, so that its
+users, including myself, could also take and benefit from the course.
+
 ## Introduction
 
 In this exercise, you will implement linear regression and get to see it
@@ -42,15 +48,16 @@ Files included in this exercise:
     variables
   - `submit.R` - Submission script that sends your solutions to our
     servers
-  - ⋆ `warmUpExercise.R` - Simple example function in R
-  - ⋆ `plotData.R` - Function to display the dataset
-  - ⋆ `computeCost.R` - Function to compute the cost of linear
+  - \[⋆\] `warmUpExercise.R` - Simple example function in R
+  - \[⋆\] `plotData.R` - Function to display the dataset
+  - \[⋆\] `computeCost.R` - Function to compute the cost of linear
     regression
-  - ⋆ `gradientDescent.R` - Function to run gradient descent
-  - † `computeCostMulti.R` - Cost function for multiple variables
-  - † `gradientDescentMulti.R` - Gradient descent for multiple variables
-  - † `featureNormalize.R` - Function to normalize features
-  - † `normalEqn.R` - Function to compute the normal equations
+  - \[⋆\] `gradientDescent.R` - Function to run gradient descent
+  - \[†\] `computeCostMulti.R` - Cost function for multiple variables
+  - \[†\] `gradientDescentMulti.R` - Gradient descent for multiple
+    variables
+  - \[†\] `featureNormalize.R` - Function to normalize features
+  - \[†\] `normalEqn.R` - Function to compute the normal equations
 
 ⋆ indicates files you will need to complete and † indicates optional
 exercises
@@ -69,8 +76,8 @@ with multiple variables.
 
 The exercises in this course use R, a high-level programming language
 well-suited for numerical computations. If you do not have R installed,
-please download a Windows installer from
-[r-project](https://cran.r-project.org/bin/windows/base/) website.
+you may download a Windows installer from
+[R-project](https://cran.r-project.org/bin/windows/base/) website.
 [R-Studio](https://rstudio.com/products/rstudio/download/) is a free and
 open-source R integrated development environment (IDE) making R script
 development a bit easier when compared to R basic GUI. You may start
@@ -84,8 +91,9 @@ documentation for R functions can be found at the R documentation pages.
 
 The first part of `ex1.R` gives you practice with R syntax and the
 homework submission process. In the file `warmUpExercise.R`, you will
-find the outline of an R function. Modify it to return a 5 x 5 identity
-matrix by filling in the following code:
+find the outline of an R function. Modify it to return a ![5
+\\times 5](https://latex.codecogs.com/png.latex?5%20%5Ctimes%205
+"5 \\times 5") identity matrix by filling in the following code:
 
 ``` r
 A <- diag(5)
@@ -155,7 +163,7 @@ the data. Your job is to complete `plotData.R` to draw the plot; modify
 the file and fill in the following code:
 
 ``` r
-plot(x, y, col = "red", pch = 4,cex = 1.1,lwd = 2,
+plot(x, y, col = "red", pch = 4, cex = 1.1, lwd = 2,
     xlab = 'Profit in $10,000s',
     ylab = 'Population of City in 10,000s')
 ```
@@ -527,13 +535,13 @@ also be written in the following vectorized form:
 where
 
   
-![ X=\\begin{pmatrix} &#10;\\ldots & (x^{(1)})^T & \\ldots
+![X=\\begin{pmatrix} &#10;\\ldots & (x^{(1)})^T & \\ldots
 \\\\&#10;\\ldots & (x^{(2)})^T & \\ldots \\\\&#10; & \\vdots &
 \\\\&#10;\\ldots & (x^{(m)})^T &
 \\ldots&#10;\\end{pmatrix}&#10;\\qquad&#10;\\vec{y}=\\begin{pmatrix}&#10;y^{(1)}
 \\\\&#10;y^{(2)} \\\\&#10;\\vdots
-\\\\&#10;y^{(m)}&#10;\\end{pmatrix}&#10;](https://latex.codecogs.com/png.latex?%20X%3D%5Cbegin%7Bpmatrix%7D%20%0A%5Cldots%20%26%20%28x%5E%7B%281%29%7D%29%5ET%20%26%20%5Cldots%20%5C%5C%0A%5Cldots%20%26%20%28x%5E%7B%282%29%7D%29%5ET%20%26%20%5Cldots%20%5C%5C%0A%20%26%20%5Cvdots%20%26%20%5C%5C%0A%5Cldots%20%26%20%28x%5E%7B%28m%29%7D%29%5ET%20%26%20%5Cldots%0A%5Cend%7Bpmatrix%7D%0A%5Cqquad%0A%5Cvec%7By%7D%3D%5Cbegin%7Bpmatrix%7D%0Ay%5E%7B%281%29%7D%20%5C%5C%0Ay%5E%7B%282%29%7D%20%5C%5C%0A%5Cvdots%20%5C%5C%0Ay%5E%7B%28m%29%7D%0A%5Cend%7Bpmatrix%7D%0A
-" X=\\begin{pmatrix} 
+\\\\&#10;y^{(m)}&#10;\\end{pmatrix}&#10;](https://latex.codecogs.com/png.latex?X%3D%5Cbegin%7Bpmatrix%7D%20%0A%5Cldots%20%26%20%28x%5E%7B%281%29%7D%29%5ET%20%26%20%5Cldots%20%5C%5C%0A%5Cldots%20%26%20%28x%5E%7B%282%29%7D%29%5ET%20%26%20%5Cldots%20%5C%5C%0A%20%26%20%5Cvdots%20%26%20%5C%5C%0A%5Cldots%20%26%20%28x%5E%7B%28m%29%7D%29%5ET%20%26%20%5Cldots%0A%5Cend%7Bpmatrix%7D%0A%5Cqquad%0A%5Cvec%7By%7D%3D%5Cbegin%7Bpmatrix%7D%0Ay%5E%7B%281%29%7D%20%5C%5C%0Ay%5E%7B%282%29%7D%20%5C%5C%0A%5Cvdots%20%5C%5C%0Ay%5E%7B%28m%29%7D%0A%5Cend%7Bpmatrix%7D%0A
+"X=\\begin{pmatrix} 
 \\ldots & (x^{(1)})^T & \\ldots \\\\
 \\ldots & (x^{(2)})^T & \\ldots \\\\
  & \\vdots & \\\\
