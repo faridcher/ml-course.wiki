@@ -177,7 +177,7 @@ we used the option `pch=4` together with the plot command, i.e.,
 
 <div class="figure" style="text-align: center">
 
-<img src="instructions_files/figure-gfm/unnamed-chunk-4-1.png" alt="Figure 1: Scatter plot of training data"  />
+<img src="1/instructions_files/figure-gfm/unnamed-chunk-4-1.png" alt="Figure 1: Scatter plot of training data"/>
 
 <p class="caption">
 
@@ -352,7 +352,7 @@ Here are some things to keep in mind as you implement gradient descent:
 
 <div class="figure" style="text-align: center">
 
-<img src="instructions_files/figure-gfm/unnamed-chunk-7-1.png" alt="Figure 2: Training data with linear regression fit"  />
+<img src="1/instructions_files/figure-gfm/unnamed-chunk-7-1.png" alt="Figure 2: Training data with linear regression fit"  />
 
 <p class="caption">
 
@@ -406,7 +406,7 @@ look something like Figure 3:
 
 <div class="figure" style="text-align: center">
 
-<img src="instructions_files/figure-gfm/unnamed-chunk-10-1.png" alt="Figure 3: Cost function $J(\theta)$"  />
+<img src="1/instructions_files/figure-gfm/unnamed-chunk-10-1.png" alt="Figure 3: Cost function $J(\theta)$"  />
 
 <p class="caption">
 
@@ -588,7 +588,7 @@ overall trend in the curve.
 
 <div class="figure" style="text-align: center">
 
-<img src="instructions_files/figure-gfm/unnamed-chunk-11-1.png" alt="Figure 4: Convergence of gradient descent with an appropriate learning rate"  />
+<img src="1/instructions_files/figure-gfm/unnamed-chunk-11-1.png" alt="Figure 4: Convergence of gradient descent with an appropriate learning rate"  />
 
 <p class="caption">
 
